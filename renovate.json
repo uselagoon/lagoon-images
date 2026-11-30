@@ -439,6 +439,13 @@
         "rabbitmq",
         "rabbitmq/rabbitmq-delayed-message-exchange"
       ]
+    },
+    {
+      "description": "search_api_solr config-set compatibility depends on the Drupal and module versions running on sites, so track updates in the dashboard but require manual approval before raising PRs",
+      "dependencyDashboardApproval": true,
+      "matchDepNames": [
+        "search_api_solr"
+      ]
     }
   ]
 }

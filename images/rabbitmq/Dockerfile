@@ -24,7 +24,9 @@ ENV RABBITMQ_DEFAULT_USER='guest' \
 COPY --from=commons /lagoon /lagoon
 COPY --from=commons /bin/fix-permissions /bin/ep /bin/docker-sleep /bin/wait-for /bin/
 
-RUN wget -P /plugins https://github.com/rabbitmq/rabbitmq-delayed-message-exchange/releases/download/3.10.2/rabbitmq_delayed_message_exchange-3.10.2.ez \
+ARG RABBITMQ_DELAYED_MESSAGE_EXCHANGE_VERSION=3.10.2
+# Upstream release tags are mostly v-prefixed (e.g. v4.2.0) but asset filenames are not
+RUN wget -P /plugins "https://github.com/rabbitmq/rabbitmq-delayed-message-exchange/releases/download/${RABBITMQ_DELAYED_MESSAGE_EXCHANGE_VERSION}/rabbitmq_delayed_message_exchange-${RABBITMQ_DELAYED_MESSAGE_EXCHANGE_VERSION#v}.ez" \
     && chown rabbitmq:rabbitmq /plugins/rabbitmq_delayed_message_exchange-* \
     && rabbitmq-plugins enable --offline rabbitmq_delayed_message_exchange rabbitmq_prometheus;
 

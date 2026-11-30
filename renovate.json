@@ -198,6 +198,44 @@
       ],
       "depNameTemplate": "varnish",
       "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "tini binary downloaded from GitHub releases in images that don't get it from commons",
+      "managerFilePatterns": [
+        "/(^|/|\\.)Dockerfile$/"
+      ],
+      "matchStrings": [
+        "https://github\\.com/krallin/tini/releases/download/(?<currentValue>v[\\d.]+)/"
+      ],
+      "depNameTemplate": "krallin/tini",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "RabbitMQ delayed message exchange plugin; its version must track the rabbitmq base image",
+      "managerFilePatterns": [
+        "/(^|/)rabbitmq/Dockerfile$/"
+      ],
+      "matchStrings": [
+        "ARG RABBITMQ_DELAYED_MESSAGE_EXCHANGE_VERSION=(?<currentValue>\\S+)\n"
+      ],
+      "depNameTemplate": "rabbitmq/rabbitmq-delayed-message-exchange",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "search_api_solr jump-start config-set, fetched via ADD from a git tag (commented-out ADD lines are ignored)",
+      "managerFilePatterns": [
+        "/(^|/)solr-drupal/.*\\.Dockerfile$/"
+      ],
+      "matchStrings": [
+        "(^|\\n)ADD https://git\\.drupalcode\\.org/project/search_api_solr\\.git#(?<currentValue>\\d+\\.\\d+\\.\\d+)\\s"
+      ],
+      "depNameTemplate": "search_api_solr",
+      "packageNameTemplate": "https://git.drupalcode.org/project/search_api_solr.git",
+      "datasourceTemplate": "git-tags",
+      "versioningTemplate": "semver"
     }
   ],
   "packageRules": [
@@ -388,6 +426,13 @@
       ],
       "matchDepNames": [
         "valkey/valkey"
+      ]
+    },
+    {
+      "description": "The delayed message exchange plugin is built against a specific RabbitMQ release, so update them together",
+      "groupName": "rabbitmq",
+      "matchFileNames": [
+        "images/rabbitmq/Dockerfile"
       ]
     }
   ]

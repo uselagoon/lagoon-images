@@ -429,10 +429,15 @@
       ]
     },
     {
-      "description": "The delayed message exchange plugin is built against a specific RabbitMQ release, so update them together",
-      "groupName": "rabbitmq",
-      "matchFileNames": [
-        "images/rabbitmq/Dockerfile"
+      "description": "The delayed message exchange plugin is built against a specific RabbitMQ major.minor, and broker major/minor upgrades need manual migration (e.g. classic mirrored queues are removed in 4.x). Only patch updates are raised automatically; major/minor updates of either require dashboard approval and should be done together by hand",
+      "dependencyDashboardApproval": true,
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
+      "matchPackageNames": [
+        "rabbitmq",
+        "rabbitmq/rabbitmq-delayed-message-exchange"
       ]
     }
   ]

@@ -1,5 +1,5 @@
 [client]
-max_allowed_packet = ${MARIADB_MAX_ALLOWED_PACKET:-64M}
+max_allowed_packet = ${MARIADB_MAX_ALLOWED_PACKET:-1G}
 
 [client-mariadb]
 ssl=0

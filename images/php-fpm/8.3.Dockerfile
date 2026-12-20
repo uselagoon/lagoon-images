@@ -87,7 +87,7 @@ RUN apk update \
         postgresql-dev \
         # for yaml
         yaml-dev \
-    && pie install apcu/apcu:5.1.28 \
+    && pie install apcu/apcu:5.2.0 \
     && pie install kjdev/brotli:0.21.1 \
     && pie install imagick/imagick:3.8.1 \
     && pie install phpredis/phpredis:6.3.0 \

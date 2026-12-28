@@ -93,6 +93,9 @@ group "default" {
     "php-8-5-fpm",
     "php-8-5-cli",
     "php-8-5-cli-drupal",
+    "php-8-6-fpm",
+    "php-8-6-cli",
+    "php-8-6-cli-drupal",
     "postgres-14",
     "postgres-14-drupal",
     "postgres-15",
@@ -210,6 +213,9 @@ group "php" {
     "php-8-5-fpm",
     "php-8-5-cli",
     "php-8-5-cli-drupal",
+    "php-8-6-fpm",
+    "php-8-6-cli",
+    "php-8-6-cli-drupal",
   ]
 }
 
@@ -657,6 +663,36 @@ target "php-8-5-cli-drupal" {
   }
   dockerfile = "8.5.Dockerfile"
   tags = tags("php-8.5-cli-drupal")
+}
+
+target "php-8-6-fpm" {
+  inherits = ["default"]
+  context = "images/php-fpm"
+  contexts = {
+    "${LOCAL_REPO}/commons": "target:commons"
+  }
+  dockerfile = "8.6.Dockerfile"
+  tags = tags("php-8.6-fpm")
+}
+
+target "php-8-6-cli" {
+  inherits = ["default"]
+  context = "images/php-cli"
+  contexts = {
+    "${LOCAL_REPO}/php-8.6-fpm": "target:php-8-6-fpm"
+  }
+  dockerfile = "8.6.Dockerfile"
+  tags = tags("php-8.6-cli")
+}
+
+target "php-8-6-cli-drupal" {
+  inherits = ["default"]
+  context = "images/php-cli-drupal"
+  contexts = {
+    "${LOCAL_REPO}/php-8.6-cli": "target:php-8-6-cli"
+  }
+  dockerfile = "8.6.Dockerfile"
+  tags = tags("php-8.6-cli-drupal")
 }
 
 target "postgres-14" {

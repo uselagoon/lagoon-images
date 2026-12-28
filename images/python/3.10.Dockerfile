@@ -1,12 +1,12 @@
 ARG LOCAL_REPO
 FROM ${LOCAL_REPO:-lagoon}/commons AS commons
 
-FROM python:3.10.22-alpine3.23
+FROM python:3.10.22-alpine3.24
 
 LABEL org.opencontainers.image.source="https://github.com/uselagoon/lagoon-images/blob/main/images/python/3.10.Dockerfile"
 LABEL org.opencontainers.image.description="Python 3.10 image optimised for running in Lagoon in production and locally"
 LABEL org.opencontainers.image.title="uselagoon/python-3.10"
-LABEL org.opencontainers.image.base.name="docker.io/python:3.10-alpine3.23"
+LABEL org.opencontainers.image.base.name="docker.io/python:3.10-alpine3.24"
 
 ARG LAGOON_VERSION
 ENV LAGOON_VERSION=$LAGOON_VERSION

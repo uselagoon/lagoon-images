@@ -1,11 +1,11 @@
 ARG LOCAL_REPO
 FROM ${LOCAL_REPO:-lagoon}/commons AS commons
-FROM ruby:4.0.10-alpine3.23
+FROM ruby:4.0.10-alpine3.24
 
 LABEL org.opencontainers.image.source="https://github.com/uselagoon/lagoon-images/blob/main/images/ruby/4.0.Dockerfile"
 LABEL org.opencontainers.image.description="Ruby 4.0 image optimised for running in Lagoon in production and locally"
 LABEL org.opencontainers.image.title="uselagoon/ruby-4.0"
-LABEL org.opencontainers.image.base.name="docker.io/ruby:4.0-alpine3.23"
+LABEL org.opencontainers.image.base.name="docker.io/ruby:4.0-alpine3.24"
 
 ARG LAGOON_VERSION
 ENV LAGOON_VERSION=$LAGOON_VERSION

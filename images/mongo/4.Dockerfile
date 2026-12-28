@@ -1,11 +1,11 @@
 ARG LOCAL_REPO
 FROM ${LOCAL_REPO:-lagoon}/commons AS commons
-FROM alpine:3.23.8
+FROM alpine:3.24.4
 
 LABEL org.opencontainers.image.source="https://github.com/uselagoon/lagoon-images/blob/main/images/mongo/4.Dockerfile"
 LABEL org.opencontainers.image.description="MongoDB 4 image optimised for running in Lagoon in production and locally"
 LABEL org.opencontainers.image.title="uselagoon/mongo-4"
-LABEL org.opencontainers.image.base.name="docker.io/alpine:3.23"
+LABEL org.opencontainers.image.base.name="docker.io/alpine:3.24"
 
 ARG LAGOON_VERSION
 ENV LAGOON_VERSION=$LAGOON_VERSION

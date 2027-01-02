@@ -89,7 +89,7 @@ RUN apk update \
         yaml-dev \
     && pie install apcu/apcu:5.1.28 \
     && pie install kjdev/brotli:0.21.1 \
-    && pie install imagick/imagick:3.8.1 \
+    && pie install imagick/imagick:3.8.2 \
     && pie install phpredis/phpredis:6.4.0 \
     && pie install xdebug/xdebug:3.5.3 \
     && pie install pecl/yaml:2.3.0 \
